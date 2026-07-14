@@ -83,6 +83,33 @@
         .page-slide-overlay {
             transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
+        /* ── Scripture typography ──
+           Korean wraps mid-word by default, which shreds phrases like "전능자이시라".
+           keep-all forces breaks at 어절 boundaries, and each clause is its own line
+           so the reader's eye lands on a complete thought instead of a ragged fragment. */
+        .verse {
+            word-break: keep-all;
+            overflow-wrap: break-word;
+            line-height: 1.85;
+        }
+        .verse .stanza + .stanza {
+            margin-top: 1.1em;
+        }
+        .verse .line {
+            display: block;
+        }
+        /* Secondary clauses sit slightly indented and lighter — creates a visual hierarchy
+           rather than a flat wall of identical-weight text. */
+        .verse .line-sub {
+            display: block;
+            font-weight: 500;
+            opacity: 0.92;
+        }
+        .verse-mark {
+            font-family: 'Playfair Display', serif;
+            color: rgba(234, 88, 12, 0.35);
+            line-height: 0;
+        }
     </style>
 </head>
 <body class="text-stone-800 min-h-screen flex justify-center overflow-x-hidden relative">
@@ -139,32 +166,48 @@
                     </svg>
                 </div>
 
-                <div class="text-xs font-playfair tracking-[0.25em] text-orange-600 font-bold uppercase">2026 Summer Outing</div>
+                <div class="text-sm font-playfair tracking-[0.25em] text-orange-600 font-bold uppercase">2026 Summer Outing</div>
                 <div class="w-12 h-[1px] bg-orange-400/50 mx-auto"></div>
-                <span class="inline-block bg-white/80 backdrop-blur-md text-orange-800 text-xs px-3.5 py-1.5 rounded-full tracking-wider border border-orange-200/50 font-medium shadow-sm">수원명성교회 20-2 청년부</span>
+                <span class="inline-block bg-white/80 backdrop-blur-md text-orange-800 text-sm px-3.5 py-1.5 rounded-full tracking-wider border border-orange-200/50 font-medium shadow-sm">수원명성교회 20-2 청년부</span>
                 
                 <!-- Calligraphy handwriting fonts applied here for pure warm aesthetic -->
                 <h1 class="tracking-tight mt-4 leading-tight">
                     <span class="text-shine font-cursive-brush font-bold text-5xl block mb-2 leading-snug">뽀유셀,<br>주님과 함께 피어남</span>
-                    <span class="text-stone-700 text-sm font-semibold tracking-wide mt-2 block">여름날의 우리들과 주님의 이야기</span>
+                    <span class="text-stone-700 text-base font-semibold tracking-wide mt-2 block">여름날의 우리들과 주님의 이야기</span>
                 </h1>
                 
-                <p class="text-orange-900/90 text-xs font-bold tracking-widest uppercase mt-3">"하나님을 기뻐하고, 하나님도 우리로 인하여 기뻐하시는 공동체"</p>
+                <p class="text-orange-900/90 text-sm font-bold tracking-widest uppercase mt-3">"하나님을 기뻐하고, 하나님도 우리로 인하여 기뻐하시는 공동체"</p>
 
                 <!-- Front Scripture Section: 스바냐 3:17 -->
-                <div class="glass-panel rounded-3xl p-5 mx-2 mt-6 border border-orange-200/40 relative shadow-sm">
-                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-100 text-orange-800 text-[10px] px-3 py-0.5 rounded-full font-bold uppercase tracking-wider border border-orange-200">
+                <div class="glass-panel rounded-3xl px-6 py-7 mx-2 mt-6 border border-orange-200/40 relative shadow-sm">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-100 text-orange-800 text-[12px] px-3 py-0.5 rounded-full font-bold uppercase tracking-wider border border-orange-200">
                         스바냐 3:17
                     </div>
-                    <p class="text-stone-700 text-sm leading-relaxed text-center mt-3 font-semibold">
-                        "여호와 네 하나님이 너의 가운데 계시니 그는 구원을 베푸실 전능자이시라.<br>
-                        그가 너로 말미암아 기쁨을 이기지 못하시며, 너를 잠잠히 사랑하시며, <br>
-                        너로 말미암아 즐거이 부르며 기뻐하시리라."
-                    </p>
+
+                    <div class="verse text-stone-700 text-base text-center mt-5">
+                        <span class="verse-mark text-3xl block mb-2">“</span>
+
+                        <div class="stanza">
+                            <span class="line font-semibold">여호와 네 하나님이 너의 가운데 계시니</span>
+                            <span class="line font-semibold">그는 구원을 베푸실 <strong class="text-orange-800">전능자</strong>이시라</span>
+                        </div>
+
+                        <div class="stanza">
+                            <span class="line font-bold text-orange-900">그가 너로 말미암아</span>
+                            <span class="line font-bold text-orange-900">기쁨을 이기지 못하시며</span>
+                        </div>
+
+                        <div class="stanza">
+                            <span class="line-sub">너를 잠잠히 사랑하시며</span>
+                            <span class="line-sub">너로 말미암아 즐거이 부르며 기뻐하시리라</span>
+                        </div>
+
+                        <div class="w-8 h-[1px] bg-orange-300/60 mx-auto mt-6"></div>
+                    </div>
                 </div>
 
                 <!-- Intro Warm Greetings in soft handwritten mode -->
-                <p class="text-stone-600 text-xs leading-relaxed max-w-[320px] mx-auto mt-6 bg-white/40 p-5 rounded-2xl border border-orange-100/50 font-medium">
+                <p class="text-stone-600 text-sm leading-relaxed max-w-[320px] mx-auto mt-6 bg-white/40 p-5 rounded-2xl border border-orange-100/50 font-medium">
                     2026년 상반기를 하나님의 은혜 가운데 함께 걸어올 수 있었음에 감사합니다. <br><br>
                     이번 나들이는 상반기를 인도하신 하나님께 감사드리고, 서로의 기쁨을 더욱 풍성히 누리며, 다가오는 하반기에도 하나님 안에서 더욱 하나 되는 공동체가 되기를 소망하는 시간입니다.
                 </p>
@@ -173,7 +216,7 @@
             <!-- Sleek Glassmorphism D-Day Widget -->
             <div class="w-full max-w-[290px] mt-10 glass-panel-accent rounded-3xl p-5 shadow-lg relative overflow-hidden group">
                 <div class="absolute inset-0 bg-gradient-to-tr from-orange-400/10 to-transparent pointer-events-none"></div>
-                <p class="text-[10px] text-orange-700 tracking-[0.15em] uppercase font-extrabold mb-1">Summer Day Countdown</p>
+                <p class="text-[12px] text-orange-700 tracking-[0.15em] uppercase font-extrabold mb-1">Summer Day Countdown</p>
                 <div id="dday-counter" class="text-2xl font-bold tracking-widest text-orange-950 font-playfair py-0.5">
                     00D 00H 00M 00S
                 </div>
@@ -183,7 +226,7 @@
             </div>
 
             <div class="mt-12 animate-bounce text-orange-400">
-                <i class="fa-solid fa-chevron-down text-sm"></i>
+                <i class="fa-solid fa-chevron-down text-base"></i>
             </div>
         </header>
 
@@ -191,25 +234,25 @@
         <section class="px-6 py-4">
             <div class="glass-panel rounded-3xl overflow-hidden shadow-sm">
                 <div class="bg-gradient-to-r from-orange-50 to-orange-100/40 px-5 py-4 border-b border-orange-100 flex items-center justify-between">
-                    <span class="font-bold text-orange-950 text-xs tracking-wider uppercase"><i class="fa-regular fa-calendar-check mr-2 text-orange-600"></i> 핵심 정보 안내</span>
-                    <span class="text-[10px] text-orange-700 font-bold bg-orange-100 px-2.5 py-0.5 rounded-full">1박 2일</span>
+                    <span class="font-bold text-orange-950 text-sm tracking-wider uppercase"><i class="fa-regular fa-calendar-check mr-2 text-orange-600"></i> 핵심 정보 안내</span>
+                    <span class="text-[12px] text-orange-700 font-bold bg-orange-100 px-2.5 py-0.5 rounded-full">1박 2일</span>
                 </div>
-                <div class="divide-y divide-orange-100/60 text-sm">
+                <div class="divide-y divide-orange-100/60 text-base">
                     <div class="flex p-4 items-center">
-                        <span class="w-24 text-xs font-bold text-stone-500 tracking-wider">나들이 일시</span>
-                        <span class="text-stone-800 text-xs font-semibold">2026년 7월 17일(금) - 18일(토)</span>
+                        <span class="w-24 text-sm font-bold text-stone-500 tracking-wider">나들이 일시</span>
+                        <span class="text-stone-800 text-sm font-semibold">2026년 7월 17일(금) - 18일(토)</span>
                     </div>
                     <div class="flex p-4 items-center">
-                        <span class="w-24 text-xs font-bold text-stone-500 tracking-wider">출발 시간</span>
-                        <span class="text-orange-600 text-xs font-extrabold">오전 9시 정각</span>
+                        <span class="w-24 text-sm font-bold text-stone-500 tracking-wider">출발 시간</span>
+                        <span class="text-orange-600 text-sm font-extrabold">오전 9시 정각</span>
                     </div>
                     <div class="flex p-4 items-center">
-                        <span class="w-24 text-xs font-bold text-stone-500 tracking-wider">모임 장소</span>
-                        <span class="text-stone-800 text-xs font-medium">수원명성교회 믿음동 3층 소소실</span>
+                        <span class="w-24 text-sm font-bold text-stone-500 tracking-wider">모임 장소</span>
+                        <span class="text-stone-800 text-sm font-medium">수원명성교회 믿음동 3층 소소실</span>
                     </div>
                     <div class="flex p-4 items-center">
-                        <span class="w-24 text-xs font-bold text-stone-500 tracking-wider">예약 숙소</span>
-                        <span class="text-stone-800 text-xs font-bold text-orange-800">원주 지니의캠프펜션</span>
+                        <span class="w-24 text-sm font-bold text-stone-500 tracking-wider">예약 숙소</span>
+                        <span class="text-stone-800 text-sm font-bold text-orange-800">원주 지니의캠프펜션</span>
                     </div>
                 </div>
             </div>
@@ -218,11 +261,11 @@
         <!-- Interactive Navigation Day 1 & Day 2 Schedule (CLEAN - No Emoticons) -->
         <section class="px-6 py-6">
             <div class="flex justify-between items-center mb-6">
-                <h2 class="text-sm font-bold text-orange-950 flex items-center gap-2">
+                <h2 class="text-base font-bold text-orange-950 flex items-center gap-2">
                     <i class="fa-solid fa-route text-orange-600"></i> 세부 타임라인
                 </h2>
                 <!-- Tabs Container -->
-                <div class="flex bg-orange-100/50 p-1 rounded-xl border border-orange-200/40 text-xs font-semibold">
+                <div class="flex bg-orange-100/50 p-1 rounded-xl border border-orange-200/40 text-sm font-semibold">
                     <button onclick="switchTab('day1')" id="tab-day1" class="px-4 py-1.5 rounded-lg bg-orange-500 text-white font-bold shadow-sm transition-all duration-300">DAY 1</button>
                     <button onclick="switchTab('day2')" id="tab-day2" class="px-4 py-1.5 rounded-lg text-orange-900 hover:text-orange-600 transition-all duration-300">DAY 2</button>
                 </div>
@@ -236,92 +279,92 @@
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">09:00</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">교회 소소실 집합</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">09:00</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">교회 소소실 집합</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">09:00 ~ 09:30</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">찬양과 말씀 QT</div>
-                        <div class="text-[10px] text-stone-500 mt-0.5">나들이 출발 전, 예배와 기도로 감사히 문을 엽니다.</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">09:00 ~ 09:30</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">찬양과 말씀 QT</div>
+                        <div class="text-[12px] text-stone-500 mt-0.5">나들이 출발 전, 예배와 기도로 감사히 문을 엽니다.</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">09:30 ~ 11:00</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">원주로 출발</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">09:30 ~ 11:00</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">원주로 출발</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">11:00 ~ 12:00</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">송암막국수에서 점심 식사</div>
-                        <div class="text-[10px] text-stone-500 mt-0.5">원주의 로컬 숨은 맛집에서 든든하게 한 끼</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">11:00 ~ 12:00</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">송암막국수에서 점심 식사</div>
+                        <div class="text-[12px] text-stone-500 mt-0.5">원주의 로컬 숨은 맛집에서 든든하게 한 끼</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">12:00 ~ 13:00</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">커피 수혈 시간</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">12:00 ~ 13:00</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">커피 수혈 시간</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">13:00 ~ 14:00</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">마트 장보기</div>
-                        <div class="text-[10px] text-stone-500 mt-0.5">플러스기업마트에서 바베큐용 먹거리 구매</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">13:00 ~ 14:00</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">마트 장보기</div>
+                        <div class="text-[12px] text-stone-500 mt-0.5">플러스기업마트에서 바베큐용 먹거리 구매</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">14:00 ~ 15:00</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">지니의캠프펜션 입실 및 휴식</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">14:00 ~ 15:00</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">지니의캠프펜션 입실 및 휴식</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">15:00 ~ 17:00</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">물놀이 및 피서</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">15:00 ~ 17:00</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">물놀이 및 피서</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">17:00 ~ 19:00</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">바베큐 저녁 식사 및 마니또 매칭</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">17:00 ~ 19:00</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">바베큐 저녁 식사 및 마니또 매칭</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">19:00 ~ 22:00</div>
-                        <div class="text-xs font-bold text-orange-700 mt-0.5">예배, 찬양 속 깊은 나눔</div>
-                        <div class="text-[10px] text-stone-500 mt-0.5">상반기 감사를 나누며 뜨겁게 연합하는 교제의 밤</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">19:00 ~ 22:00</div>
+                        <div class="text-sm font-bold text-orange-700 mt-0.5">예배, 찬양 속 깊은 나눔</div>
+                        <div class="text-[12px] text-stone-500 mt-0.5">상반기 감사를 나누며 뜨겁게 연합하는 교제의 밤</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">22:00 ~</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">신나는 레크레이션 시간</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">22:00 ~</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">신나는 레크레이션 시간</div>
                     </div>
                 </div>
             </div>
@@ -334,34 +377,34 @@
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">11:00</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">체크아웃 및 퇴실</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">11:00</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">체크아웃 및 퇴실</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">11:00 ~ 13:00</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">점심 식사</div>
-                        <div class="text-[10px] text-stone-500 mt-0.5">2일차 야물딱이 추천 맛집에서 정갈한 한식</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">11:00 ~ 13:00</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">점심 식사</div>
+                        <div class="text-[12px] text-stone-500 mt-0.5">2일차 야물딱이 추천 맛집에서 정갈한 한식</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">13:00 ~ 15:00</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">카페 탐방 및 푸른 산책로 투어</div>
-                        <div class="text-[10px] text-stone-500 mt-0.5">여유로운 자연의 그늘 아래서의 힐링 보행</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">13:00 ~ 15:00</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">카페 탐방 및 푸른 산책로 투어</div>
+                        <div class="text-[12px] text-stone-500 mt-0.5">여유로운 자연의 그늘 아래서의 힐링 보행</div>
                     </div>
 
                     <div class="relative group">
                         <div class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-white border-2 border-orange-500 flex items-center justify-center">
                             <span class="w-1 h-1 bg-orange-500 rounded-full"></span>
                         </div>
-                        <div class="text-[11px] font-bold text-orange-600 font-playfair">15:00 ~ 17:00</div>
-                        <div class="text-xs font-bold text-stone-800 mt-0.5">수원으로 안전하고 편안한 귀가</div>
+                        <div class="text-[13px] font-bold text-orange-600 font-playfair">15:00 ~ 17:00</div>
+                        <div class="text-sm font-bold text-stone-800 mt-0.5">수원으로 안전하고 편안한 귀가</div>
                     </div>
                 </div>
             </div>
@@ -372,13 +415,13 @@
             <div class="glass-panel-accent rounded-3xl p-6 text-center space-y-4 border border-orange-300 relative overflow-hidden shadow-md">
                 <div class="absolute top-0 right-0 -translate-y-4 translate-x-4 w-20 h-20 bg-orange-500/10 rounded-full pointer-events-none"></div>
                 <div class="space-y-1">
-                    <span class="text-[10px] uppercase font-extrabold text-orange-700 tracking-widest bg-orange-200/50 px-3 py-1 rounded-full inline-block">셀원 초밀착 밸런스</span>
-                    <h2 class="text-lg font-bold text-orange-950 font-cursive-brush">뽀유셀 한여름 밸런스 게임</h2>
-                    <p class="text-stone-600 text-[11px] leading-relaxed">직장인, 대학생, 대학원생 모두가 머리 쥐어뜯는 갈등의 현장!<br>지금 전용 투표 페이지에서 당신의 답변을 알려주세요.</p>
+                    <span class="text-[12px] uppercase font-extrabold text-orange-700 tracking-widest bg-orange-200/50 px-3 py-1 rounded-full inline-block">셀원 초밀착 밸런스</span>
+                    <h2 class="text-xl font-bold text-orange-950 font-cursive-brush">뽀유셀 한여름 밸런스 게임</h2>
+                    <p class="text-stone-600 text-[13px] leading-relaxed">직장인, 대학생, 대학원생 모두가 머리 쥐어뜯는 갈등의 현장!<br>지금 전용 투표 페이지에서 당신의 답변을 알려주세요.</p>
                 </div>
                 
-                <button onclick="openBalancePage()" class="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold py-3.5 px-6 rounded-2xl text-xs transition duration-300 shadow-md active:scale-95 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-gamepad text-sm"></i>
+                <button onclick="openBalancePage()" class="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold py-3.5 px-6 rounded-2xl text-sm transition duration-300 shadow-md active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-gamepad text-base"></i>
                     <span>밸런스 게임 참여하러 가기 (총 11문항)</span>
                 </button>
             </div>
@@ -386,17 +429,17 @@
 
         <!-- Interactive Guestbook & Prayer Requests Section -->
         <section class="px-6 py-6">
-            <h2 class="text-sm font-bold text-orange-950 flex items-center gap-2 mb-2">
+            <h2 class="text-base font-bold text-orange-950 flex items-center gap-2 mb-2">
                 <i class="fa-regular fa-comment-dots text-orange-600"></i> 은혜의 방명록 & 하반기 기도제목
             </h2>
-            <p class="text-stone-500 text-[11px] mb-4">함께 나눌 하반기 기도의 제목이나 수련회 기대평을 심어보세요.</p>
+            <p class="text-stone-500 text-[13px] mb-4">함께 나눌 하반기 기도의 제목이나 수련회 기대평을 심어보세요.</p>
             
             <div class="glass-panel rounded-3xl p-5 mb-5 shadow-sm">
                 <form id="guestbook-form" onsubmit="addMessage(event)" class="space-y-3">
                     <div class="flex gap-2">
                         <input type="text" id="guest-name" placeholder="이름" required 
-                            class="w-1/3 bg-orange-50/50 border border-orange-200 rounded-xl px-3 py-2 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent">
-                        <select id="guest-emoji" class="w-2/3 bg-orange-50/50 border border-orange-200 rounded-xl px-2 py-2 text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent">
+                            class="w-1/3 bg-orange-50/50 border border-orange-200 rounded-xl px-3 py-2 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent">
+                        <select id="guest-emoji" class="w-2/3 bg-orange-50/50 border border-orange-200 rounded-xl px-2 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent">
                             <option value="🌿">🌿 능소화처럼 피어남</option>
                             <option value="☀️">☀️ 한여름의 태양빛</option>
                             <option value="🙏">🙏 하반기 기도제목</option>
@@ -405,9 +448,9 @@
                         </select>
                     </div>
                     <textarea id="guest-text" placeholder="우리 뽀유셀과 함께 나눌 기도제목 혹은 격려를 따뜻하게 작성해 주세요." rows="3" required 
-                        class="w-full bg-orange-50/50 border border-orange-200 rounded-xl px-3 py-2.5 text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent"></textarea>
+                        class="w-full bg-orange-50/50 border border-orange-200 rounded-xl px-3 py-2.5 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent"></textarea>
                     
-                    <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-2.5 rounded-xl text-xs font-bold transition duration-300 shadow flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-2.5 rounded-xl text-sm font-bold transition duration-300 shadow flex items-center justify-center gap-2">
                         <i class="fa-solid fa-paper-plane"></i> 은혜의 씨앗 심기
                     </button>
                 </form>
@@ -421,15 +464,15 @@
 
         <!-- Servant Cards Section with soft warm highlights -->
         <section class="px-6 py-6">
-            <h2 class="text-sm font-bold text-orange-950 flex items-center gap-2 mb-6">
+            <h2 class="text-base font-bold text-orange-950 flex items-center gap-2 mb-6">
                 <i class="fa-solid fa-wand-magic-sparkles text-orange-600"></i> 소중한 섬김이들
             </h2>
             
-            <div class="grid grid-cols-2 gap-4 text-xs">
+            <div class="grid grid-cols-2 gap-4 text-sm">
                 <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-2 text-orange-700 font-bold mb-2">
-                            <i class="fa-solid fa-heart text-[10px]"></i>
+                            <i class="fa-solid fa-heart text-[12px]"></i>
                             <span>예배 · 나눔</span>
                         </div>
                         <ul class="space-y-1 text-stone-600">
@@ -443,7 +486,7 @@
                 <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-2 text-orange-700 font-bold mb-2">
-                            <i class="fa-solid fa-compass text-[10px]"></i>
+                            <i class="fa-solid fa-compass text-[12px]"></i>
                             <span>야물딱이 서치</span>
                         </div>
                         <ul class="space-y-1 text-stone-600">
@@ -456,22 +499,36 @@
                 <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-2 text-orange-700 font-bold mb-2">
-                            <i class="fa-solid fa-gamepad text-[10px]"></i>
+                            <i class="fa-solid fa-gamepad text-[12px]"></i>
                             <span>레크레이션</span>
                         </div>
-                        <p class="font-bold text-orange-950 mb-0.5">한희재 <span class="text-[9px] bg-orange-100 text-orange-700 px-1 py-0.5 rounded">리더</span></p>
-                        <p class="text-[10px] text-stone-500 leading-relaxed">김원식, 박성우, 이유빈</p>
+                        <p class="font-bold text-orange-950 mb-0.5">한희재 <span class="text-[11px] bg-orange-100 text-orange-700 px-1 py-0.5 rounded">리더</span></p>
+                        <p class="text-[12px] text-stone-500 leading-relaxed">김원식, 박성우, 이유빈</p>
                     </div>
                 </div>
 
                 <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-2 text-orange-700 font-bold mb-2">
-                            <i class="fa-solid fa-car text-[10px]"></i>
+                            <i class="fa-solid fa-car text-[12px]"></i>
                             <span>드라이버</span>
                         </div>
                         <p class="font-bold text-orange-950 mb-0.5">성우, 원식, 희경</p>
-                        <p class="text-[10px] text-stone-500 leading-relaxed">셀원들의 안전한 귀갓길 발을 책임집니다.</p>
+                        <p class="text-[12px] text-stone-500 leading-relaxed">셀원들의 안전한 귀갓길 발을 책임집니다.</p>
+                    </div>
+                </div>
+
+                <!-- Recruiting slot: photographer -->
+                <div class="col-span-2 rounded-2xl p-5 border-2 border-dashed border-orange-300 bg-orange-50/40 flex items-center gap-4 relative overflow-hidden">
+                    <div class="w-11 h-11 shrink-0 rounded-full bg-orange-100 border border-orange-200 flex items-center justify-center">
+                        <i class="fa-solid fa-camera-retro text-orange-600 text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="font-extrabold text-orange-950 text-base">사진 촬영 기사</span>
+                            <span class="text-[11px] font-bold text-white bg-orange-500 px-2 py-0.5 rounded-full shrink-0">절찬 모집중</span>
+                        </div>
+                        <p class="text-[13px] text-stone-600 leading-relaxed">우리의 여름날을 기록해 주실 분을 찾습니다.<br>손 들어주시면 셀장이 두 팔 벌려 환영합니다 📸</p>
                     </div>
                 </div>
             </div>
@@ -480,11 +537,11 @@
         <!-- Beautiful Packing Checklist with local storage saving -->
         <section class="px-6 py-6">
             <div class="glass-panel-accent rounded-3xl p-6 border border-orange-200">
-                <h2 class="text-sm font-bold text-orange-950 flex items-center justify-between mb-2">
+                <h2 class="text-base font-bold text-orange-950 flex items-center justify-between mb-2">
                     <span class="flex items-center gap-2"><i class="fa-solid fa-list-check text-orange-600"></i> 여행 전 체크해보세요</span>
-                    <span class="text-[9px] text-orange-700 font-bold">체크 시 실시간 저장</span>
+                    <span class="text-[11px] text-orange-700 font-bold">체크 시 실시간 저장</span>
                 </h2>
-                <p class="text-stone-500 text-[11px] mb-4">나들이 출발 전에 마음과 짐을 알차게 준비해 보세요. 브라우저를 닫아도 체크 기록이 안전하게 유지됩니다.</p>
+                <p class="text-stone-500 text-[13px] mb-4">나들이 출발 전에 마음과 짐을 알차게 준비해 보세요. 브라우저를 닫아도 체크 기록이 안전하게 유지됩니다.</p>
                 
                 <div class="space-y-2.5" id="checklist-container">
                     <!-- Loaded dynamically via JavaScript -->
@@ -494,11 +551,11 @@
 
         <!-- Elegant Maps integration -->
         <section class="px-6 py-6">
-            <h2 class="text-sm font-bold text-orange-950 flex items-center gap-2 mb-4">
+            <h2 class="text-base font-bold text-orange-950 flex items-center gap-2 mb-4">
                 <i class="fa-solid fa-map-location-dot text-orange-600"></i> 숙소 및 오시는 길
             </h2>
-            <div class="glass-panel rounded-3xl p-5 shadow-sm text-xs">
-                <p class="font-extrabold text-stone-800 text-sm mb-1"><i class="fa-solid fa-house text-orange-600 mr-1.5"></i> 원주 지니의캠프펜션</p>
+            <div class="glass-panel rounded-3xl p-5 shadow-sm text-sm">
+                <p class="font-extrabold text-stone-800 text-base mb-1"><i class="fa-solid fa-house text-orange-600 mr-1.5"></i> 원주 지니의캠프펜션</p>
                 <p class="text-stone-500 leading-relaxed mb-4">강원특별자치도 원주시 지정면 지정로 932</p>
                 
                 <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-orange-100">
@@ -531,19 +588,29 @@
                     </svg>
                 </div>
                 
-                <p class="text-stone-700 text-sm leading-loose text-center mb-4 font-semibold">
-                    "여호와는 너를 지키시는 이시라.<br>
-                    여호와께서 네 오른쪽에서 네 그늘이 되시나니,<br>
-                    낮의 해가 너를 상하게 하지 아니하며<br>
-                    밤의 달도 너를 해치 아니하리로다."
-                </p>
-                <span class="text-xs font-bold tracking-wider text-orange-700 block text-center">— 시편 121:5-6 —</span>
+                <div class="verse text-stone-700 text-base text-center mb-5">
+                    <span class="verse-mark text-3xl block mb-2">“</span>
+
+                    <div class="stanza">
+                        <span class="line font-semibold">여호와는 너를 지키시는 이시라</span>
+                        <span class="line font-bold text-orange-900">여호와께서 네 오른쪽에서</span>
+                        <span class="line font-bold text-orange-900">네 <strong class="text-orange-700">그늘</strong>이 되시나니</span>
+                    </div>
+
+                    <div class="stanza">
+                        <span class="line-sub">낮의 해가 너를 상하게 하지 아니하며</span>
+                        <span class="line-sub">밤의 달도 너를 해치 아니하리로다</span>
+                    </div>
+
+                    <div class="w-8 h-[1px] bg-orange-300/60 mx-auto mt-6"></div>
+                </div>
+                <span class="text-sm font-bold tracking-wider text-orange-700 block text-center">— 시편 121:5-6 —</span>
             </div>
         </section>
 
         <!-- Signature Footer -->
         <footer class="px-6 pt-10 pb-16 text-center border-t border-orange-100 bg-orange-50/10">
-            <p class="text-[9px] text-stone-400 tracking-wider">© 2026 수원명성교회 20-2 청년부 뽀유셀.<br>Designed under the Blooming Pou-cell concept.</p>
+            <p class="text-[11px] text-stone-400 tracking-wider">© 2026 수원명성교회 20-2 청년부 뽀유셀.<br>Designed under the Blooming Pou-cell concept.</p>
         </footer>
 
     </div>
@@ -555,21 +622,21 @@
             <!-- Page Header -->
             <div>
                 <div class="flex items-center justify-between mb-6">
-                    <button onclick="closeBalancePage()" class="flex items-center gap-2 text-xs font-semibold text-orange-700 hover:text-orange-900 transition">
+                    <button onclick="closeBalancePage()" class="flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-900 transition">
                         <i class="fa-solid fa-arrow-left"></i>
                         <span>돌아가기</span>
                     </button>
-                    <span class="text-[10px] bg-orange-100 text-orange-700 px-3 py-1 rounded-full font-bold">실시간 투표</span>
+                    <span class="text-[12px] bg-orange-100 text-orange-700 px-3 py-1 rounded-full font-bold">실시간 투표</span>
                 </div>
 
                 <div class="text-center space-y-2 mb-6">
-                    <span class="text-[9px] tracking-[0.2em] font-extrabold text-orange-600 block">POU-CELL BALANCED SCENARIOS</span>
+                    <span class="text-[11px] tracking-[0.2em] font-extrabold text-orange-600 block">POU-CELL BALANCED SCENARIOS</span>
                     <h1 class="text-2xl font-bold text-orange-950 font-cursive-brush">한여름 뽀유셀 밸런스 게임</h1>
-                    <p class="text-stone-500 text-[11px] leading-relaxed max-w-[280px] mx-auto">일상, 신앙, 셀운영의 갈림길! 직관적인 시나리오 11개에 나만의 소중한 답변을 남기고 통계를 구경해보세요.</p>
+                    <p class="text-stone-500 text-[13px] leading-relaxed max-w-[280px] mx-auto">일상, 신앙, 셀운영의 갈림길! 직관적인 시나리오 11개에 나만의 소중한 답변을 남기고 통계를 구경해보세요.</p>
                 </div>
 
                 <!-- Category Sub-Tabs for the 9 Balance Games -->
-                <div class="flex bg-orange-100/50 p-1.5 rounded-2xl mb-6 text-xs font-semibold border border-orange-200/20">
+                <div class="flex bg-orange-100/50 p-1.5 rounded-2xl mb-6 text-sm font-semibold border border-orange-200/20">
                     <button onclick="switchGameCategory('daily')" id="g-tab-daily" class="flex-1 py-2 rounded-xl text-center transition duration-300 font-bold bg-white text-orange-950 shadow-sm">일상생활</button>
                     <button onclick="switchGameCategory('faith')" id="g-tab-faith" class="flex-1 py-2 rounded-xl text-center transition duration-300 text-stone-600 hover:text-orange-700">개인신앙</button>
                     <button onclick="switchGameCategory('cell')" id="g-tab-cell" class="flex-1 py-2 rounded-xl text-center transition duration-300 text-stone-600 hover:text-orange-700">셀모임</button>
@@ -583,7 +650,7 @@
 
             <!-- Page Footer -->
             <div class="mt-12 text-center border-t border-orange-100 pt-6">
-                <button onclick="closeBalancePage()" class="bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs py-3.5 px-8 rounded-2xl transition shadow-md active:scale-95">
+                <button onclick="closeBalancePage()" class="bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm py-3.5 px-8 rounded-2xl transition shadow-md active:scale-95">
                     투표 완료 후 나들이 안내장으로 가기
                 </button>
             </div>
@@ -593,7 +660,7 @@
 
     <!-- Custom elegant Toast notification container -->
     <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-orange-950 text-orange-50 px-6 py-3 rounded-full text-xs font-semibold shadow-2xl flex items-center gap-2 border border-orange-400/30">
+        <div class="bg-orange-950 text-orange-50 px-6 py-3 rounded-full text-sm font-semibold shadow-2xl flex items-center gap-2 border border-orange-400/30">
             <i class="fa-solid fa-circle-check text-orange-400"></i>
             <span id="toast-text">복사되었습니다!</span>
         </div>
@@ -885,9 +952,9 @@
                 itemDiv.innerHTML = `
                     <div class="flex items-center gap-3">
                         <div class="w-5 h-5 rounded-md border flex items-center justify-center transition-all ${isChecked ? 'border-orange-500 bg-orange-500 text-white' : 'border-stone-300 bg-white'}">
-                            ${isChecked ? '<i class="fa-solid fa-check text-[10px] font-bold"></i>' : ''}
+                            ${isChecked ? '<i class="fa-solid fa-check text-[12px] font-bold"></i>' : ''}
                         </div>
-                        <span class="text-xs font-semibold">${item}</span>
+                        <span class="text-sm font-semibold">${item}</span>
                     </div>
                 `;
                 container.appendChild(itemDiv);
@@ -978,26 +1045,28 @@
             });
         }
         recomputeStats(); // start at 0/0 — real votes only, no fake seed numbers
-		function switchGameCategory(category) {
-		            currentActiveCategory = category;
-		
-		            const tabs = {
-		                daily: document.getElementById('g-tab-daily'),
-		                faith: document.getElementById('g-tab-faith'),
-		                cell:  document.getElementById('g-tab-cell')
-		            };
-		
-		            Object.keys(tabs).forEach(key => {
-		                if (!tabs[key]) return;
-		                if (key === category) {
-		                    tabs[key].className = "flex-1 py-2 rounded-xl text-center transition duration-300 font-bold bg-white text-orange-950 shadow-sm";
-		                } else {
-		                    tabs[key].className = "flex-1 py-2 rounded-xl text-center transition duration-300 text-stone-600 hover:text-orange-700";
-		                }
-		            });
-		
-		            renderBalanceGames();
-		        }
+
+        function switchGameCategory(category) {
+            currentActiveCategory = category;
+
+            const tabs = {
+                daily: document.getElementById('g-tab-daily'),
+                faith: document.getElementById('g-tab-faith'),
+                cell:  document.getElementById('g-tab-cell')
+            };
+
+            Object.keys(tabs).forEach(key => {
+                if (!tabs[key]) return;
+                if (key === category) {
+                    tabs[key].className = "flex-1 py-2.5 rounded-xl text-center transition duration-300 font-bold bg-white text-orange-950 shadow-sm";
+                } else {
+                    tabs[key].className = "flex-1 py-2.5 rounded-xl text-center transition duration-300 text-stone-600 hover:text-orange-700";
+                }
+            });
+
+            renderBalanceGames();
+        }
+
         const CATEGORY_LABELS = {
             daily: '일상 생활',
             faith: '개인 신앙',
@@ -1029,12 +1098,12 @@
                 // Create inner content
                 let innerHTML = `
                     <div class="flex items-center justify-between">
-                        <span class="text-[9px] uppercase font-bold text-orange-700 tracking-widest bg-orange-100 px-2.5 py-1 rounded-full">
+                        <span class="text-[11px] uppercase font-bold text-orange-700 tracking-widest bg-orange-100 px-2.5 py-1 rounded-full">
                             Q${game.id}. ${CATEGORY_LABELS[game.cat] || ''}
                         </span>
-                        ${isVoted ? '<span class="text-[9px] font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded-full"><i class="fa-solid fa-square-check mr-1"></i>투표완료</span>' : ''}
+                        ${isVoted ? '<span class="text-[11px] font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded-full"><i class="fa-solid fa-square-check mr-1"></i>투표완료</span>' : ''}
                     </div>
-                    <h3 class="text-xs font-bold text-stone-800 leading-snug">${game.q}</h3>
+                    <h3 class="text-sm font-bold text-stone-800 leading-snug">${game.q}</h3>
                 `;
 
                 if (!isVoted) {
@@ -1042,10 +1111,10 @@
                     innerHTML += `
                         <div class="grid grid-cols-1 gap-2.5">
                             <button onclick="voteBalance(${game.id}, 'A')" class="w-full text-left bg-white hover:bg-orange-50/50 border border-orange-100 p-4 rounded-2xl transition duration-300 group shadow-sm active:scale-[0.98]">
-                                <span class="block text-[11px] font-bold text-orange-700 mb-1">A. ${game.a}</span>
+                                <span class="block text-[13px] font-bold text-orange-700 mb-1">A. ${game.a}</span>
                             </button>
                             <button onclick="voteBalance(${game.id}, 'B')" class="w-full text-left bg-white hover:bg-orange-50/50 border border-orange-100 p-4 rounded-2xl transition duration-300 group shadow-sm active:scale-[0.98]">
-                                <span class="block text-[11px] font-bold text-orange-700 mb-1">B. ${game.b}</span>
+                                <span class="block text-[13px] font-bold text-orange-700 mb-1">B. ${game.b}</span>
                             </button>
                         </div>
                     `;
@@ -1059,10 +1128,10 @@
 
                     innerHTML += `
                         <div class="space-y-3 bg-orange-100/20 p-4 rounded-2xl border border-orange-100">
-                            <div class="flex items-center gap-1 text-[9px] text-orange-500 font-bold">
+                            <div class="flex items-center gap-1 text-[11px] text-orange-500 font-bold">
                                 <i class="fa-solid fa-users"></i> 셀원 전체 실시간 투표 결과 ${total > 0 ? `· 총 ${total}명 참여` : '· 아직 참여자가 없어요'}
                             </div>
-                            <div class="space-y-2 text-[11px] font-medium text-stone-700">
+                            <div class="space-y-2 text-[13px] font-medium text-stone-700">
                                 <div class="flex justify-between items-start gap-2 ${chosen === 'A' ? 'text-orange-950 font-bold' : ''}">
                                     <span>A: ${game.a}</span>
                                     <span class="shrink-0 text-orange-600 font-bold">${valA}명 (${pctA}%)</span>
@@ -1076,10 +1145,10 @@
                                 <div class="bg-orange-500 transition-all duration-1000" style="width: ${pctA}%"></div>
                                 <div class="bg-red-400 transition-all duration-1000" style="width: ${pctB}%"></div>
                             </div>
-                            <div class="flex items-center justify-between text-[10px] pt-1 border-t border-orange-100/50">
+                            <div class="flex items-center justify-between text-[12px] pt-1 border-t border-orange-100/50">
                                 <span class="text-stone-500">내 선택: <strong class="text-orange-600 font-extrabold">${chosen}형</strong></span>
                                 <button onclick="resetVote(${game.id})" class="text-orange-700 font-bold hover:underline flex items-center gap-1">
-                                    <i class="fa-solid fa-rotate-left text-[9px]"></i>다시 고르기
+                                    <i class="fa-solid fa-rotate-left text-[11px]"></i>다시 고르기
                                 </button>
                             </div>
                         </div>
@@ -1138,7 +1207,7 @@
                     console.error('Ballot subscription error:', err);
                     const container = document.getElementById('balance-game-container');
                     if (container) {
-                        container.innerHTML = '<div class="text-center text-xs text-red-400 py-10">투표 데이터를 불러오지 못했어요. 새로고침 해주세요.</div>';
+                        container.innerHTML = '<div class="text-center text-sm text-red-400 py-10">투표 데이터를 불러오지 못했어요. 새로고침 해주세요.</div>';
                     }
                 }
             );
@@ -1153,27 +1222,8 @@
         // without overwriting each other (the old whole-array rewrite could lose one).
         // Sorting uses a plain numeric `ts` rather than serverTimestamp() so a brand-new
         // message doesn't briefly vanish while the server clock is still pending.
-        const seedMessages = [
-            { id: 'seed-1', name: "유빈", emoji: "🌿", text: "상반기 동안 수고한 우리 셀원들, 주님 안에서 시원한 그늘을 안고 사랑의 회복을 듬뿍 경험하고 와요!", ts: 1 },
-            { id: 'seed-2', name: "희재", emoji: "☀️", text: "레크레이션 역대급 퀄리티 준비 끝! 다들 안전하고 건강하게 오시기만 하면 됩니다.", ts: 2 },
-            { id: 'seed-3', name: "성우", emoji: "🙏", text: "셀원들을 안전하게 태울 셔틀 기사 대기 중입니다! 하반기 사역도 함께 소망하며 기도해요.", ts: 3 }
-        ];
-
-        // Fixed document IDs make seeding idempotent: whoever opens the page first writes
-        // them, and everyone after that is a no-op. No duplicates, ever.
-        async function seedGuestbookIfEmpty(snapshot) {
-            if (!snapshot.empty) return;
-            try {
-                const batch = db.batch();
-                seedMessages.forEach(({ id, ...data }) => {
-                    batch.set(db.collection('guestbook').doc(id), data);
-                });
-                await batch.commit();
-            } catch (e) {
-                // Someone else already seeded it, or rules blocked it — harmless either way
-                console.warn('Seed skipped:', e.message);
-            }
-        }
+        // 예시 메시지 없음 — 셀원들이 직접 심는 씨앗만 올라옵니다.
+        // (이전 버전이 심어둔 seed-* 문서는 아래 구독부에서 걸러냅니다.)
 
         function renderMessages(msgs) {
             const container = document.getElementById('messages-container');
@@ -1181,21 +1231,21 @@
             container.innerHTML = '';
 
             if (!msgs.length) {
-                container.innerHTML = '<div class="text-center text-xs text-stone-400 py-6">아직 심어진 씨앗이 없어요. 첫 마음을 남겨주세요 🌱</div>';
+                container.innerHTML = '<div class="text-center text-sm text-stone-400 py-6">아직 심어진 씨앗이 없어요. 첫 마음을 남겨주세요 🌱</div>';
                 return;
             }
 
             msgs.forEach((msg) => {
                 const card = document.createElement('div');
-                card.className = "p-4 rounded-2xl glass-panel relative border border-orange-200/50 text-xs shadow-sm transition duration-300 hover:border-orange-300";
+                card.className = "p-4 rounded-2xl glass-panel relative border border-orange-200/50 text-sm shadow-sm transition duration-300 hover:border-orange-300";
                 // Shared with EVERY visitor → unescaped input here would be stored XSS
                 // (e.g. <img src=x onerror=...>) firing in all 13 browsers.
                 card.innerHTML = `
                     <div class="flex items-center gap-2 mb-1.5">
-                        <span class="text-base">${escapeHtml(msg.emoji || '')}</span>
+                        <span class="text-lg">${escapeHtml(msg.emoji || '')}</span>
                         <span class="font-extrabold text-orange-950">${escapeHtml(msg.name || '')}</span>
                     </div>
-                    <p class="text-stone-700 leading-relaxed font-cursive-pen text-base whitespace-pre-wrap break-words">${escapeHtml(msg.text || '')}</p>
+                    <p class="text-stone-700 leading-relaxed font-cursive-pen text-lg whitespace-pre-wrap break-words">${escapeHtml(msg.text || '')}</p>
                 `;
                 container.appendChild(card);
             });
@@ -1204,16 +1254,20 @@
         function subscribeGuestbook() {
             db.collection('guestbook').orderBy('ts', 'desc').onSnapshot(
                 (snapshot) => {
-                    seedGuestbookIfEmpty(snapshot);
                     const msgs = [];
-                    snapshot.forEach(doc => msgs.push(doc.data()));
+                    snapshot.forEach(doc => {
+                        // Older versions auto-seeded three sample cards (seed-1..3).
+                        // Skip them so the board starts genuinely empty.
+                        if (doc.id.startsWith('seed-')) return;
+                        msgs.push(doc.data());
+                    });
                     renderMessages(msgs);
                 },
                 (err) => {
                     console.error('Guestbook subscription error:', err);
                     const container = document.getElementById('messages-container');
                     if (container) {
-                        container.innerHTML = '<div class="text-center text-xs text-red-400 py-6">방명록을 불러오지 못했어요. 새로고침 해주세요.</div>';
+                        container.innerHTML = '<div class="text-center text-sm text-red-400 py-6">방명록을 불러오지 못했어요. 새로고침 해주세요.</div>';
                     }
                 }
             );
@@ -1281,7 +1335,7 @@
         function showConfigWarning() {
             const container = document.getElementById('balance-game-container');
             if (container) {
-                container.innerHTML = '<div class="text-center text-xs text-red-500 py-10 leading-relaxed">⚠️ Firebase 설정이 아직 입력되지 않았어요.<br>HTML 파일의 <strong>firebaseConfig</strong> 부분을 채워주세요.</div>';
+                container.innerHTML = '<div class="text-center text-sm text-red-500 py-10 leading-relaxed">⚠️ Firebase 설정이 아직 입력되지 않았어요.<br>HTML 파일의 <strong>firebaseConfig</strong> 부분을 채워주세요.</div>';
             }
             renderMessages([]);
         }
