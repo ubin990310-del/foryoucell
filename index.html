@@ -978,7 +978,26 @@
             });
         }
         recomputeStats(); // start at 0/0 — real votes only, no fake seed numbers
-
+		function switchGameCategory(category) {
+		            currentActiveCategory = category;
+		
+		            const tabs = {
+		                daily: document.getElementById('g-tab-daily'),
+		                faith: document.getElementById('g-tab-faith'),
+		                cell:  document.getElementById('g-tab-cell')
+		            };
+		
+		            Object.keys(tabs).forEach(key => {
+		                if (!tabs[key]) return;
+		                if (key === category) {
+		                    tabs[key].className = "flex-1 py-2 rounded-xl text-center transition duration-300 font-bold bg-white text-orange-950 shadow-sm";
+		                } else {
+		                    tabs[key].className = "flex-1 py-2 rounded-xl text-center transition duration-300 text-stone-600 hover:text-orange-700";
+		                }
+		            });
+		
+		            renderBalanceGames();
+		        }
         const CATEGORY_LABELS = {
             daily: '일상 생활',
             faith: '개인 신앙',
